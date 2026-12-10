@@ -24,6 +24,30 @@
           "value": "该猜想仅用 $2$ 的指数为偶数的因子数，精确给出按最简分数分子奇偶性筛选的因子数。"
         }
       },
+      "review": {
+        "boundary_cases": "The unit input yields one divisor and the ceiling of one half. Odd divisors have exponent zero at 2. The premise excludes the index zero.",
+        "correspondence": {
+          "conclusion": "The frozen conclusion equates A378444(n) with the natural ceiling of the rational quotient A174273(n) divided by two.",
+          "correspondence": "The defining bodies and proposition match the fixed upstream definitions and claim after replacing the local declaration names with the corresponding upstream names.",
+          "definitions": "Prime factorization gives the rational sum, its reduced numerator selects divisors, and the inverse Möbius transform sums the even-exponent indicator over divisors.",
+          "hypotheses": "The only premise is positivity of the natural input. The divisors appearing in both definitions then lie in the positive integer domain.",
+          "reviewer": "site-review-jPtKgp-dE-8fEntZpbo6idGZxobbXn1_BNEPQzgz6bA",
+          "scope": "The reviewed proposition is Karttunen's fourth FORMULA item, with authorship distinct from the subsequent TrureTuring proof. The other three FORMULA items are separately stated identities.",
+          "source_statement": "OEIS A378444 FORMULA item four is the ceiling conjecture dated May 14, 2025. The heading defines the left side and OFFSET 1,9 starts its domain at one."
+        },
+        "dependencies": "The frozen target uses Mathlib's factorization, rational numerator, positive divisors, finite sums and natural ceiling. The proposed solution references the fixed TrureTuring theorem.",
+        "domains": "The input and divisor indices are positive naturals, the prime factorization sum is rational, its numerator is an integer, and the divisor counts and ceiling are natural numbers.",
+        "evidence": {
+          "audit_sha256": "7113d7db2bd7ef4b896511090bd9e5e0004313017ed110ba87de0a4b4af65df9",
+          "owner_pull_request": 1,
+          "proposal_sha256": "acfdc4569c6490d49f8ed6493c17a7fd6040a0aa873b6822fb122c0d320af693"
+        },
+        "nonvacuity": "The unit input satisfies the hypothesis, and its divisor contributes to both counts. The statement ranges over every positive natural number.",
+        "preparer": "site-publication-39365877b88244d5f284d9552033ee08b4f1452b",
+        "reviewer": "site-review-jPtKgp-dE-8fEntZpbo6idGZxobbXn1_BNEPQzgz6bA",
+        "source_sha256": "267a70b518770c9eeb6997e60b19751d7b53725985ad2badc70291becbdf0841",
+        "target_digest": "a9132a7d1a0db7a3650c8470a2e248e33b95c7ac502a19dec5af4768374f3248"
+      },
       "source": {
         "authors": [
           "Antti Karttunen"
@@ -34,7 +58,7 @@
         "revision": "39365877b88244d5f284d9552033ee08b4f1452b",
         "sha256": "267a70b518770c9eeb6997e60b19751d7b53725985ad2badc70291becbdf0841"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "a9132a7d1a0db7a3650c8470a2e248e33b95c7ac502a19dec5af4768374f3248"
     }
   }
