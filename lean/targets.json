@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-141251-ECB0-KarttunenA378444DivisorNumeratorParity",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For every positive integer $n$, does the identity $\\mathrm{A378444}(n)=\\left\\lceil\\mathrm{A174273}(n)/2\\right\\rceil$ hold?",
+          "title": "Karttunen’s OEIS A378444 conjecture on divisors with even reduced numerator",
+          "value": "The conjecture gives an exact count of divisors selected by the parity of a reduced rational numerator using only the count of divisors whose exponent of $2$ is even."
+        },
+        "zh": {
+          "statement": "对每个正整数 $n$，恒等式 $\\mathrm{A378444}(n)=\\left\\lceil\\mathrm{A174273}(n)/2\\right\\rceil$ 是否成立？",
+          "title": "Karttunen 关于约分后分子为偶数的因子计数的 OEIS A378444 猜想",
+          "value": "该猜想仅用 $2$ 的指数为偶数的因子数，精确给出按最简分数分子奇偶性筛选的因子数。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Antti Karttunen"
+        ],
+        "locator": "OEIS A378444, FORMULA, fourth formula, Antti Karttunen’s unnumbered conjecture dated May 14, 2025. See the sequence heading and OFFSET 1,9.",
+        "path": "README.md",
+        "prior_credit": "Antti Karttunen proposed the identity in OEIS A378444. TrureTuring proves it for every positive integer in D5.S3.Arith.Divisors.OeisA378444DivisorNumeratorParity.result, at commit 1161e97e2525bf5f234321685d4420c8c52f30a4.",
+        "revision": "39365877b88244d5f284d9552033ee08b4f1452b",
+        "sha256": "267a70b518770c9eeb6997e60b19751d7b53725985ad2badc70291becbdf0841"
+      },
+      "state": "preparing",
+      "target_digest": "a9132a7d1a0db7a3650c8470a2e248e33b95c7ac502a19dec5af4768374f3248"
+    }
+  }
 }
