@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The index 1 is included and 0 is outside the claim. At 1 the unique divisor yields a left-hand count of one and the right-hand ceiling of one half is one.",
+      "clause": "positive-input-and-ceiling-identity",
+      "conclusion": "Lean asserts the equality with A378444 on the left and the natural ceiling of the rational half of A174273 on the right.",
+      "definitions": "The a(n) in the fourth FORMULA item is A378444(n) from the entry heading, and its right-hand sequence is identified as A174273.",
+      "dependencies": "The equality uses the finite divisor count, the inverse Möbius divisor sum, rational division and the natural ceiling defined in the frozen target.",
+      "hypotheses": "The first coordinate of OFFSET 1,9 supplies the lower bound 1. The divisor and sequence definitions impose no further restriction on the index.",
+      "nonvacuity": "The index 1 satisfies 1 ≤ n, and every positive natural number also satisfies it, so the premise has a genuine unbounded range.",
+      "quantifiers": "The conjecture asks for every positive index n. The Lean universal ranges over natural numbers and the premise 1 ≤ n selects exactly those indices.",
+      "scope_and_credit": "Antti Karttunen labels this fourth FORMULA item conjectured on May 14, 2025. The fixed TrureTuring result is the subsequent proof of this equality.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For d equal to 1 the factorization support is empty and the sum is rational zero, as specified in the frozen manuscript.",
+      "clause": "factorization-sum",
+      "conclusion": "Nat.factorization.sum adds the rational quotients over the factorization support and so represents the specified r(d).",
+      "definitions": "The source term e/p uses the exponent and prime from the same factorization entry. The two coercions in Lean make the quotient rational.",
+      "dependencies": "The definition uses Mathlib's natural prime factorization and the finitely supported sum, with rational arithmetic for its terms.",
+      "hypotheses": "A positive n has positive divisors, so the factorization sum is used on positive d. The statement allows zero exponents at absent primes.",
+      "nonvacuity": "For d equal to 2 the factorization support consists of the prime 2 with exponent 1, yielding the nonempty example r(2) equal to one half.",
+      "quantifiers": "For each positive divisor d, the sum ranges over its finite set of prime factors with positive exponent, as in the factorization of d.",
+      "scope_and_credit": "The OEIS A378444 heading and its A083345 link specify the sum. The PARI definition in the same entry also divides each exponent by its prime.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At d equal to 1 the rational value is zero, represented by numerator zero and denominator one. Its numerator is even.",
+      "clause": "reduced-numerator",
+      "conclusion": "The Lean definition exposes the normalized numerator as A083345(d), the same integer to which the source applies its parity test.",
+      "definitions": "Rat.num is the integer numerator of the normalized rational value, whose reduced representation has positive denominator.",
+      "dependencies": "This definition depends on the frozen r function and on the integer numerator projection for normalized Mathlib rationals.",
+      "hypotheses": "The input is r(d) from the prime-exponent sum. Reduction is taken after summation, so the numerator belongs to the resulting rational.",
+      "nonvacuity": "The unit divisor supplies the case with numerator zero. At d equal to 2 the rational value one half has numerator one.",
+      "quantifiers": "The numerator is evaluated for each positive divisor d in the filter used for A378444, including the unit divisor.",
+      "scope_and_credit": "The numerator is part of the definition referenced by Karttunen's OEIS heading. The fixed upstream Lean declaration uses the same projection.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The divisor 1 belongs to every positive input and its numerator zero passes the parity test. At n equal to 1 this gives cardinality one.",
+      "clause": "even-numerator-divisor-count",
+      "conclusion": "The cardinality of the filtered divisor set is the natural number A378444(n) from the OEIS heading.",
+      "definitions": "The Lean filter keeps a divisor exactly when the remainder of its integer A083345 numerator on division by two is zero.",
+      "dependencies": "This uses Mathlib's Nat.divisors, finite-set filtering and cardinality, together with the frozen A083345 definition.",
+      "hypotheses": "The lower bound on n makes this the usual finite set of positive divisors. The only filter condition is that the reduced numerator is even.",
+      "nonvacuity": "At n equal to 2 the divisor 1 passes while the divisor 2 has numerator one and fails, so the parity condition can distinguish divisors.",
+      "quantifiers": "For each positive n the count ranges over all its positive divisors d, with each divisor represented once in the finite set.",
+      "scope_and_credit": "The OEIS A378444 divisor condition is the sequence heading's even-numerator criterion, with the same selection given by A369001 in FORMULA item one.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n equal to 1 the sum is the single value A035263(1) equal to one. Every odd n has only odd divisors, each with exponent zero at 2.",
+      "clause": "inverse-mobius-divisor-sum",
+      "conclusion": "The Lean definition of A174273 sums A035263 on the divisors, giving the inverse Möbius transform identified by the source hyperlink.",
+      "definitions": "The inverse Möbius transform of an arithmetic function f is its divisor sum. Here f is the zero-or-one valued A035263.",
+      "dependencies": "The target uses the divisor-sum formula directly through Mathlib finite sums and the local indicator A035263.",
+      "hypotheses": "The domain is the positive index range, and every argument at which A035263 is evaluated is a positive divisor of the index.",
+      "nonvacuity": "The divisor 1 contributes one to the sum for every positive n, so the sum describes a nonempty selection of divisors on that domain.",
+      "quantifiers": "For each positive input n the finite sum has one term for every positive divisor d of n, including d equal to 1.",
+      "scope_and_credit": "The A174273 link title in OEIS A378444 identifies the inverse transform of A035263. The fixed archive gives its divisor-sum interpretation.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "All odd d, including 1, have exponent zero and return one. The exponent at 2 for d equal to 2 is one and the returned value is zero.",
+      "clause": "even-two-exponent-indicator",
+      "conclusion": "The conditional definition returns one when the exponent at 2 is even and returns zero when the exponent is odd.",
+      "definitions": "For a positive integer the number of binary trailing zeros is its exponent at 2. The Lean remainder test is the evenness test for that exponent.",
+      "dependencies": "This clause uses the value of Mathlib's natural factorization at the prime 2 and natural-number remainder modulo two.",
+      "hypotheses": "The use is restricted to positive d through Nat.divisors at positive n. An absent prime 2 gives exponent zero and the test still applies.",
+      "nonvacuity": "Both outputs are realized on positive divisors of 2. Its divisors 1 and 2 give exponent zero and one respectively.",
+      "quantifiers": "For every positive divisor d, the parity test concerns the unique exponent of the prime 2 in the factorization of that divisor.",
+      "scope_and_credit": "The fixed archive describes the indicator in its statement echo and the upstream A035263 declaration records the same binary trailing-zero interpretation.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A174273(1) equals one, so the quotient is one half and its ceiling is one. This exercises the case of an odd divisor-sum value.",
+      "clause": "rational-division-before-ceiling",
+      "conclusion": "The grouping in the Lean expression places both the coercion and the quotient inside the ceiling, as in ceiling(A174273(n)/2).",
+      "definitions": "Lean casts the natural value A174273(n) to a rational, divides by two there and applies a natural-number ceiling.",
+      "dependencies": "The right side depends on the frozen A174273 definition and on the rational division and natural ceiling operations imported from Mathlib.",
+      "hypotheses": "The divisor-sum value is nonnegative, so the natural ceiling agrees with the usual integer ceiling on every argument used by the target.",
+      "nonvacuity": "The index 1 belongs to the quantified range and gives a nonintegral quotient, so ceiling after rational division is a meaningful operation.",
+      "quantifiers": "For every positive input n, the operations on the right side apply to the finite divisor-sum value A174273(n).",
+      "scope_and_credit": "The prescribed order of division and ceiling comes from the fourth FORMULA line in OEIS A378444 and appears verbatim in the upstream claim's expression.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "acfdc4569c6490d49f8ed6493c17a7fd6040a0aa873b6822fb122c0d320af693",
+  "repository": "lean4human/L4H-20261210-141251-ECB0-KarttunenA378444DivisorNumeratorParity",
+  "reviewer_operation": "site-review-jPtKgp-dE-8fEntZpbo6idGZxobbXn1_BNEPQzgz6bA",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The OEIS A378444 heading and OFFSET fix the divisor count and positive indexing. The fourth FORMULA item supplies the complete equality and attributes the conjecture to Antti Karttunen on May 14, 2025. Its A174273 link title identifies the inverse Möbius transform, and the fixed archive and Lean definitions specify the indicator. The frozen manuscript and target account for the factorization sum, reduced numerator, positive divisor filter, indicator, divisor sum, universal positive domain and rational ceiling. FORMULA items one through three are asserted identities with separate right sides. The fixed upstream result proves the full fourth item.",
+  "source_digest": "267a70b518770c9eeb6997e60b19751d7b53725985ad2badc70291becbdf0841",
+  "target_id": "proposition"
+}

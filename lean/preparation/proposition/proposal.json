@@ -1,0 +1,111 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For every positive integer $n$, does the identity $\\mathrm{A378444}(n)=\\left\\lceil\\mathrm{A174273}(n)/2\\right\\rceil$ hold?",
+      "id": "positive-input-and-ceiling-identity",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ n : ℕ, 1 ≤ n → KarttunenA378444.A378444 n = ⌈(KarttunenA378444.A174273 n : ℚ) / 2⌉₊",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For a positive integer $d=\\prod_p p^{e_p}$, put $r(d)=\\sum_{p:\\,e_p>0} e_p/p$. The sum for $d=1$ is zero.",
+      "id": "factorization-sum",
+      "lean_fragment": "def KarttunenA378444.r (n : ℕ) : ℚ :=\n  n.factorization.sum (fun p e => (e : ℚ) / (p : ℚ))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $\\mathrm{A083345}(d)$ be the numerator of $r(d)$ in lowest terms with positive denominator.",
+      "id": "reduced-numerator",
+      "lean_fragment": "def KarttunenA378444.A083345 (n : ℕ) : ℤ := (KarttunenA378444.r n).num",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Then $\\mathrm{A378444}(n)$ counts the positive divisors $d$ of $n$ for which $\\mathrm{A083345}(d)$ is even.",
+      "id": "even-numerator-divisor-count",
+      "lean_fragment": "def KarttunenA378444.A378444 (n : ℕ) : ℕ :=\n  (n.divisors.filter (fun d => KarttunenA378444.A083345 d % 2 = 0)).card",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The sequence $\\mathrm{A174273}$ is the inverse Möbius transform of $\\mathrm{A035263}$, so $\\mathrm{A174273}(n)=\\sum_{d\\mid n}\\mathrm{A035263}(d)$ over positive divisors.",
+      "id": "inverse-mobius-divisor-sum",
+      "lean_fragment": "def KarttunenA378444.A174273 (n : ℕ) : ℕ :=\n  ∑ d ∈ n.divisors, KarttunenA378444.A035263 d",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Here $\\mathrm{A035263}(d)$ equals $1$ when the exponent of $2$ in $d$ is even and $0$ otherwise. The exponent is $0$ for odd $d$.",
+      "id": "even-two-exponent-indicator",
+      "lean_fragment": "def KarttunenA378444.A035263 (n : ℕ) : ℕ :=\n  if n.factorization 2 % 2 = 0 then 1 else 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The ceiling is taken after rational division by $2$.",
+      "id": "rational-division-before-ceiling",
+      "lean_fragment": "⌈(KarttunenA378444.A174273 n : ℚ) / 2⌉₊",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-39365877b88244d5f284d9552033ee08b4f1452b",
+  "reading": {
+    "en": {
+      "contribution": "The frozen Lean target spells out the divisor count, the inverse Möbius divisor sum and the rational ceiling identity for every positive integer.",
+      "credit": "Antti Karttunen posed the conjecture in OEIS A378444 on May 14, 2025. The subsequent formal proof is the fixed TrureTuring declaration result.",
+      "motivation": "The conjecture connects the parity of a reduced numerator formed from prime exponents with the number of divisors having an even exponent at two.",
+      "statement": "For every positive integer $n$, does the identity $\\mathrm{A378444}(n)=\\left\\lceil\\mathrm{A174273}(n)/2\\right\\rceil$ hold?",
+      "title": "Karttunen’s OEIS A378444 conjecture on divisors with even reduced numerator"
+    },
+    "zh": {
+      "contribution": "冻结的 Lean 命题明确给出两种因子计数，陈述对所有正整数成立的有理数除法与上取整等式。",
+      "credit": "Antti Karttunen 于 2025 年 5 月 14 日在 OEIS A378444 提出猜想。后续形式化证明归于固定版本的 TrureTuring 声明 result。",
+      "motivation": "猜想把素因数指数所确定的最简分数分子奇偶性，与因子分解中 2 的指数奇偶性联系起来。",
+      "statement": "对每个正整数 $n$，恒等式 $\\mathrm{A378444}(n)=\\left\\lceil\\mathrm{A174273}(n)/2\\right\\rceil$ 是否成立？",
+      "title": "Karttunen 关于约分后分子为偶数的因子计数的 OEIS A378444 猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-141251-ECB0-KarttunenA378444DivisorNumeratorParity",
+  "review_scope": {
+    "boundary_cases": "The unit input yields one divisor and the ceiling of one half. Odd divisors have exponent zero at 2. The premise excludes the index zero.",
+    "correspondence": {
+      "conclusion": "The frozen conclusion equates A378444(n) with the natural ceiling of the rational quotient A174273(n) divided by two.",
+      "correspondence": "The defining bodies and proposition match the fixed upstream definitions and claim after replacing the local declaration names with the corresponding upstream names.",
+      "definitions": "Prime factorization gives the rational sum, its reduced numerator selects divisors, and the inverse Möbius transform sums the even-exponent indicator over divisors.",
+      "hypotheses": "The only premise is positivity of the natural input. The divisors appearing in both definitions then lie in the positive integer domain.",
+      "reviewer": "site-review-jPtKgp-dE-8fEntZpbo6idGZxobbXn1_BNEPQzgz6bA",
+      "scope": "The reviewed proposition is Karttunen's fourth FORMULA item, with authorship distinct from the subsequent TrureTuring proof. The other three FORMULA items are separately stated identities.",
+      "source_statement": "OEIS A378444 FORMULA item four is the ceiling conjecture dated May 14, 2025. The heading defines the left side and OFFSET 1,9 starts its domain at one."
+    },
+    "dependencies": "The frozen target uses Mathlib's factorization, rational numerator, positive divisors, finite sums and natural ceiling. The proposed solution references the fixed TrureTuring theorem.",
+    "domains": "The input and divisor indices are positive naturals, the prime factorization sum is rational, its numerator is an integer, and the divisor counts and ceiling are natural numbers.",
+    "nonvacuity": "The unit input satisfies the hypothesis, and its divisor contributes to both counts. The statement ranges over every positive natural number.",
+    "preparer": "site-publication-39365877b88244d5f284d9552033ee08b4f1452b",
+    "reviewer": "site-review-jPtKgp-dE-8fEntZpbo6idGZxobbXn1_BNEPQzgz6bA",
+    "source_sha256": "267a70b518770c9eeb6997e60b19751d7b53725985ad2badc70291becbdf0841",
+    "target_digest": "a9132a7d1a0db7a3650c8470a2e248e33b95c7ac502a19dec5af4768374f3248"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Antti Karttunen"
+    ],
+    "locator": "OEIS A378444, FORMULA, fourth formula, Antti Karttunen’s unnumbered conjecture dated May 14, 2025. See the sequence heading and OFFSET 1,9.",
+    "path": "README.md",
+    "prior_credit": "Antti Karttunen proposed the identity in OEIS A378444. TrureTuring proves it for every positive integer in D5.S3.Arith.Divisors.OeisA378444DivisorNumeratorParity.result, at commit 1161e97e2525bf5f234321685d4420c8c52f30a4.",
+    "revision": "39365877b88244d5f284d9552033ee08b4f1452b",
+    "sha256": "267a70b518770c9eeb6997e60b19751d7b53725985ad2badc70291becbdf0841"
+  },
+  "source_digest": "267a70b518770c9eeb6997e60b19751d7b53725985ad2badc70291becbdf0841",
+  "sources": {
+    "README.md": {
+      "sha256": "267a70b518770c9eeb6997e60b19751d7b53725985ad2badc70291becbdf0841"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators\n\n/-- A083345: r(n) = Sum(e/p: n=Product(p^e)), for positive n. -/\ndef KarttunenA378444.r (n : ℕ) : ℚ :=\n  n.factorization.sum (fun p e => (e : ℚ) / (p : ℚ))\n\n/-- The numerator in the reduced rational representation, including num(0)=0. -/\ndef KarttunenA378444.A083345 (n : ℕ) : ℤ := (KarttunenA378444.r n).num\n\n/-- A378444: number of positive divisors with even A083345 value. -/\ndef KarttunenA378444.A378444 (n : ℕ) : ℕ :=\n  (n.divisors.filter (fun d => KarttunenA378444.A083345 d % 2 = 0)).card\n\n/-- A035263: 1 for an even number of binary trailing zeros, and 0 otherwise. -/\ndef KarttunenA378444.A035263 (n : ℕ) : ℕ :=\n  if n.factorization 2 % 2 = 0 then 1 else 0\n\n/-- A174273: the inverse Moebius transform of A035263. -/\ndef KarttunenA378444.A174273 (n : ℕ) : ℕ :=\n  ∑ d ∈ n.divisors, KarttunenA378444.A035263 d\n\n/-- A378444 FORMULA, Karttunen's unnumbered ceiling conjecture. -/\ndef wishpool_target_prop : Prop :=\n  ∀ n : ℕ, 1 ≤ n → KarttunenA378444.A378444 n = ⌈(KarttunenA378444.A174273 n : ℚ) / 2⌉₊\n",
+    "state": "preparing",
+    "target_digest": "a9132a7d1a0db7a3650c8470a2e248e33b95c7ac502a19dec5af4768374f3248"
+  },
+  "target_id": "proposition"
+}
